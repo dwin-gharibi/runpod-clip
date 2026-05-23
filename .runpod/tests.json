@@ -1,0 +1,151 @@
+{
+  "tests": [
+    {
+      "name": "embed_images_two_urls",
+      "input": {
+        "images": [
+          {"type": "url", "data": "https://ultralytics.com/images/bus.jpg"},
+          {"type": "url", "data": "https://ultralytics.com/images/zidane.jpg"}
+        ],
+        "tasks": ["embed_images"]
+      },
+      "timeout": 180000
+    },
+    {
+      "name": "embed_texts_three_strings",
+      "input": {
+        "texts": [
+          "a photo of a city bus",
+          "two soccer players on a field",
+          "a tabby cat sitting on a couch"
+        ],
+        "tasks": ["embed_texts"]
+      },
+      "timeout": 120000
+    },
+    {
+      "name": "similarity_images_texts",
+      "input": {
+        "images": [
+          {"type": "url", "data": "https://ultralytics.com/images/bus.jpg"},
+          {"type": "url", "data": "https://ultralytics.com/images/zidane.jpg"}
+        ],
+        "texts": [
+          "a photo of a bus",
+          "a photo of soccer players",
+          "a photo of a cat"
+        ],
+        "tasks": ["similarity"]
+      },
+      "timeout": 180000
+    },
+    {
+      "name": "zero_shot_classification",
+      "input": {
+        "images": [
+          {"type": "url", "data": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Cat_November_2010-1a.jpg"},
+          {"type": "url", "data": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Jack_Russell_Terrier_1.jpg"}
+        ],
+        "labels": [
+          "a photo of a cat",
+          "a photo of a dog",
+          "a photo of a car"
+        ],
+        "tasks": ["zero_shot"],
+        "top_k": 3,
+        "temperature": 100.0
+      },
+      "timeout": 180000
+    },
+    {
+      "name": "rank_text_queries_over_images",
+      "input": {
+        "images": [
+          {"type": "url", "data": "https://ultralytics.com/images/bus.jpg"},
+          {"type": "url", "data": "https://ultralytics.com/images/zidane.jpg"},
+          {"type": "url", "data": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Cat_November_2010-1a.jpg"}
+        ],
+        "texts": [
+          "a vehicle on a street",
+          "athletes playing sports"
+        ],
+        "tasks": ["rank"],
+        "top_k": 2
+      },
+      "timeout": 180000
+    },
+    {
+      "name": "pairs_diagonal_similarity",
+      "input": {
+        "images": [
+          {"type": "url", "data": "https://ultralytics.com/images/bus.jpg"},
+          {"type": "url", "data": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Cat_November_2010-1a.jpg"}
+        ],
+        "texts": [
+          "a city bus on a road",
+          "a cat sitting"
+        ],
+        "tasks": ["pairs"]
+      },
+      "timeout": 180000
+    },
+    {
+      "name": "vit_l_14_model",
+      "input": {
+        "images": [
+          {"type": "url", "data": "https://ultralytics.com/images/bus.jpg"}
+        ],
+        "texts": [
+          "a photo of a bus",
+          "a photo of a building"
+        ],
+        "tasks": ["similarity", "zero_shot"],
+        "model": "ViT-L-14",
+        "pretrained": "laion2b_s32b_b82k",
+        "labels": [
+          "a photo of a bus",
+          "a photo of a building",
+          "a photo of a forest"
+        ],
+        "top_k": 3
+      },
+      "timeout": 300000
+    },
+    {
+      "name": "embed_then_return",
+      "input": {
+        "images": [
+          {"type": "url", "data": "https://ultralytics.com/images/bus.jpg"}
+        ],
+        "texts": ["a photo of a bus"],
+        "tasks": ["similarity"],
+        "return_embeddings": true
+      },
+      "timeout": 180000
+    }
+  ],
+  "config": {
+    "gpuTypeId": "NVIDIA GeForce RTX 4090",
+    "gpuCount": 1,
+    "env": [
+      {
+        "key": "CLIP_MODEL",
+        "value": "ViT-B-32"
+      },
+      {
+        "key": "CLIP_PRETRAINED",
+        "value": "laion2b_s34b_b79k"
+      }
+    ],
+    "allowedCudaVersions": [
+      "12.7",
+      "12.6",
+      "12.5",
+      "12.4",
+      "12.3",
+      "12.2",
+      "12.1",
+      "12.0"
+    ]
+  }
+}
