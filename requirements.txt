@@ -1,0 +1,9 @@
+runpod
+open_clip_torch>=2.24.0
+torch
+torchvision
+Pillow
+numpy
+requests
+ftfy
+regex
