@@ -1,7 +1,5 @@
 # Runpod OpenCLIP (Image · Text Embeddings)
 
-[![Runpod](https://api.runpod.io/badge/your-handle/runpod-clip)](https://console.runpod.io/hub/your-handle/runpod-clip)
-
 Serverless GPU encoder for **image and text embeddings** using [OpenCLIP](https://github.com/mlfoundations/open_clip) — the open-source CLIP / SigLIP family trained on LAION and other public datasets. One unified endpoint can:
 
 - Embed images (L2-normalized vectors).
